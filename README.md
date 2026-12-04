@@ -29,6 +29,8 @@ and the two components `heckeLFunction_ne_zero_of_half_lt_re` and `heckeLFunctio
 
 The build needs Lean v4.35.0 (`lean-toolchain`) and Mathlib at commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (`lake-manifest.json`). Run `lake exe cache get`, then `lake build`. To print the type and the axioms of the main theorem, run `lake env lean scripts/PrintAxiomsK.lean`.
 
+A build from scratch of the 1046 files of `src` (after `lake exe cache get`) took 86 minutes of wall time and 19.2 CPU hours with 12 worker threads (`LEAN_NUM_THREADS=12`) on a 32-thread machine; the peak committed memory was 114 GB. With all 32 threads the build exceeded 150 GB of committed memory and failed, so set `LEAN_NUM_THREADS` to fit the memory available: allow about 10 GB of committed memory per thread.
+
 ## Layout
 
 - `src/Lib`, `src/New`, `src/Main.lean`, `src/Statements.lean`: the compact edition of the Lean proof of the Generalized Riemann Hypothesis for Dirichlet L-functions, unchanged. Its own README, guide and references are in `docs/compact`. It uses only `propext`, `Classical.choice` and `Quot.sound`.
